@@ -51,34 +51,43 @@ Because Antigravity validates workspace sessions against the primary folder root
 
 ### Approach 1: Git Submodule Inside Each Build Repo *(Recommended)*
 
-1. **Attach `workshop` as a submodule** inside your active design project:
+1. **Bootstrap a new or existing design project** (one-block setup from your build repo root):
    ```bash
    git submodule add https://github.com/sleeker/workshop.git workshop
-   git commit -m "Add workshop hardware specs submodule"
-   ```
-   *(When cloning a build project later, run `git clone --recurse-submodules <project-url>` or `git submodule update --init --recursive`.)*
-
-2. **Enable Antigravity Rules & Shared CAD Skill** in the design project root:
-   ```bash
-   mkdir -p .agents/rules scripts
+   mkdir -p .agents/rules scripts cad exports/stl exports/dxf
    cp workshop/templates/workshop-constraints.md .agents/rules/workshop-constraints.md
    cp workshop/templates/export-cad.sh scripts/export-cad.sh
    chmod +x scripts/export-cad.sh
-   ```
-   Optionally register the shared `workshop-cad` skill in `.agents/skills.json`:
-   ```json
+   cat << 'EOF' > .agents/skills.json
    {
      "entries": [
        { "path": "workshop/skills" }
      ]
    }
+   EOF
+   git add .gitmodules workshop .agents scripts
+   git commit -m "Attach workshop submodule, Antigravity rules, and CAD export script"
    ```
+   *(When cloning a build project on another machine later, run `git clone --recurse-submodules <project-url>` or `git submodule update --init --recursive`.)*
 
-3. **Import reusable OpenSCAD modules** from your design project's `cad/*.scad` files:
+2. **Import reusable OpenSCAD modules** from your design project's `cad/*.scad` files:
    ```openscad
    include <../workshop/scad-libs/workshop.scad>
    use <../workshop/scad-libs/fasteners.scad>
-   use <../workshop/scad-libs/cnc_helpers.scad>
+   include <../workshop/scad-libs/cnc_helpers.scad>
+   ```
+
+3. **Batch-export `.stl` and `.dxf` manufacturing files**:
+   - Name 3D-printed part files `cad/print_<name>.scad` and CNC sheet part files `cad/cnc_<name>.scad`, then run:
+     ```bash
+     ./scripts/export-cad.sh
+     ```
+   - Outputs land in `exports/stl/*.stl` (Bambu Lab A1) and `exports/dxf/*.dxf` (LowRider v4 CNC with `-D export_2d=true`).
+
+4. **Pull latest `workshop` tool/spec updates** into a build project anytime:
+   ```bash
+   git submodule update --remote --merge workshop
+   git add workshop && git commit -m "Update workshop specs submodule"
    ```
 
 ### Approach 2: Parent Workspace Folder *(No Submodules)*
