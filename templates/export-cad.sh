@@ -33,8 +33,9 @@ for scad in "$CAD_DIR"/print_*.scad; do
 done
 
 for scad in "$CAD_DIR"/cnc_*.scad; do
-  found=1
   base="$(basename "${scad%.scad}")"
+  [[ "$base" == "cnc_helpers" ]] && continue
+  found=1
   echo "[CNC 2D -> DXF]   $scad -> $OUT_DXF/$base.dxf"
   openscad --hardwarnings -D "export_2d=true" -o "$OUT_DXF/$base.dxf" "$scad"
 done
