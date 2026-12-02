@@ -1,0 +1,44 @@
+# Workshop Wiki (Cross-Project Knowledge Base)
+
+Living knowledge base shared across all downstream design and build projects that attach `workshop` as a git submodule.
+
+Whenever a design conversation uncovers reusable knowledge—such as measured material thicknesses, fit clearances, joinery lessons, supplier SKUs, wiring patterns, or newly acquired tools/skills—agents record it here and propagate structured updates to the core workshop catalogs.
+
+---
+
+## Structure
+
+- [log.md](./log.md) — Chronological log of cross-project learnings and dynamic updates made to `workshop/`.
+- [`projects/`](./projects/) — Per-project summaries of design decisions, real-world test results, and lessons learned (use [projects/_template.md](./projects/_template.md)).
+- [`topics/`](./topics/) — Reusable cross-project guides and reference notes organized by subject (use [topics/_template.md](./topics/_template.md)).
+
+---
+
+## Dynamic Maintenance Rules (For Agents in Downstream Projects)
+
+1. **Consult Before Designing**: Read this index (`wiki/README.md`) and any relevant `wiki/topics/` or `wiki/projects/` pages before starting a new design so past lessons and verified tolerances are reused.
+2. **Capture Durable Knowledge from Conversations**:
+   - Distill **reusable** insights from design/build conversations into `wiki/topics/<topic>.md` and/or `wiki/projects/<project-slug>.md`.
+   - Keep entries concise, factual, and metric (`mm`, `°`). Avoid dumping raw chat transcripts.
+   - Append a dated entry to [log.md](./log.md) summarizing what was added or updated.
+3. **Dynamically Update Core Catalogs**:
+   When a conversation introduces or refines workshop building blocks, update the corresponding spec files directly (following their templates):
+   - **Tools & Machines** → [`machines/`](../machines/) (and [`scad-libs/workshop.scad`](../scad-libs/workshop.scad) if envelopes change)
+   - **Workshop Skills** → [`workshop-skills/README.md`](../workshop-skills/README.md)
+   - **Third-Party Services** → [`services/`](../services/)
+   - **Suppliers & Verified SKUs** → [`suppliers/`](../suppliers/)
+   - **Measured Tolerances & Clearances** → [`materials/reference-tolerances.md`](../materials/reference-tolerances.md)
+4. **Keep Project Deliverables Out of `workshop/`**:
+   - Project-specific `.scad`, `.stl`, `.dxf`, and `BOM.md` files still belong in the parent build repository, not in `workshop/`.
+5. **Submodule Git Hygiene**:
+   - When modifying `workshop/` from inside a parent build repo, check whether `workshop/` is on a branch (e.g., `main`) rather than a detached HEAD before committing, and remind the user to push `workshop/` and update the parent repo's submodule pointer.
+
+---
+
+## Index
+
+### Topics
+*(Add links here as topic pages are created in `wiki/topics/`.)*
+
+### Projects
+*(Add links here as project knowledge pages are created in `wiki/projects/`.)*

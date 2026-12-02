@@ -11,12 +11,14 @@ description: >-
 
 Follow this procedure whenever designing hardware, writing OpenSCAD models, exporting manufacturing files, or compiling a `BOM.md` for this workshop.
 
-## 1. Load Machine Constraints First
+## 1. Load Machine Constraints, Capabilities & Wiki First
 
-Before choosing part dimensions, joinery, or fasteners, read the relevant spec files in the `workshop` repository:
+Before choosing part dimensions, joinery, fabrication methods, or fasteners, read the relevant spec and knowledge files in the `workshop` repository:
 - **3D Printed Parts**: [bambu-lab-a1.md](../../machines/bambu-lab-a1.md) (`256 × 256 × 256 mm`, `0.4 mm` nozzle, PLA/PETG/TPU, support-free orientation)
 - **CNC Sheet / Milled Parts**: [lowrider-v4-cnc.md](../../machines/lowrider-v4-cnc.md) (`1200 × 2400 mm` sheet envelope, `6.35 mm` / `3.175 mm` endmills, dogbone reliefs)
 - **Clearances & Stock Thickness**: [reference-tolerances.md](../../materials/reference-tolerances.md)
+- **Skills, Services & Suppliers**: [workshop-skills/README.md](../../workshop-skills/README.md), [services/](../../services/), and [suppliers/](../../suppliers/)
+- **Cross-Project Knowledge Base**: [wiki/README.md](../../wiki/README.md) (check relevant `wiki/topics/` and `wiki/projects/` pages for past lessons and measured values)
 
 ## 2. Write Parametric, Verified OpenSCAD Code
 
@@ -42,4 +44,11 @@ Before choosing part dimensions, joinery, or fasteners, read the relevant spec f
 Keep a structured `BOM.md` in the active build project containing:
 1. **3D Printed Parts Table** — Part name, STL file link, quantity, recommended filament (PLA/PETG/TPU), layer height/walls/infill, and print orientation notes.
 2. **CNC Cut List & Sheet Nesting** — Panel name, DXF/SVG file link, quantity, stock material & nominal thickness, overall `X × Y` dimensions, target endmill (`6.35 mm` vs `3.175 mm`), and sheet count (`1200 × 2400 mm`).
-3. **Purchased Hardware & Fasteners** — Metric bolts, nuts, heat-set inserts, bearings, wood screws, extrusions, and finishes with quantities.
+3. **Purchased Hardware & Fasteners** — Metric bolts, nuts, heat-set inserts, bearings, wood screws, extrusions, and finishes with quantities and preferred suppliers from [suppliers/](../../suppliers/).
+
+## 5. Update the Workshop Wiki & Catalogs
+
+At natural milestones or whenever a design conversation surfaces durable cross-project knowledge:
+1. **Update the Wiki**: Record reusable lessons, measured stock/fit values, or project takeaways in `workshop/wiki/topics/` and/or `workshop/wiki/projects/<project-slug>.md`, update `workshop/wiki/README.md`, and append a dated entry to `workshop/wiki/log.md`.
+2. **Propagate Inventory & Capability Changes**: Dynamically add or refine entries in `workshop/machines/`, `workshop/workshop-skills/README.md`, `workshop/services/`, `workshop/suppliers/`, or `workshop/materials/reference-tolerances.md` when new tools, skills, services, suppliers, or verified tolerances come up.
+3. **Call Out Submodule Changes**: Let the user know which files inside `workshop/` were updated so they can commit and push them from the submodule branch.

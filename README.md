@@ -19,6 +19,60 @@ Additional fabrication references:
 
 ---
 
+## Workshop Skills
+
+In-house fabrication, electronics, mechanical, and design capabilities available for projects (see [workshop-skills/README.md](./workshop-skills/README.md)):
+
+- **Woodworking** — Timber joinery, cabinetry, jigs, sheet goods assembly, finishing
+- **Metal Working** — Cutting, drilling, tapping, filing, brackets, light fabrication
+- **MicroController Programming** — Embedded firmware (ESP32, Arduino, RP2040, etc.), sensors & actuators
+- **Mechanical Work** — Bearings, shafts, belts, fasteners, linkages, assembly & alignment
+- **Soldering** — Through-hole & SMD PCB assembly, wire joints, brass heat-set inserts
+- **Wiring** — Looms, crimping, connectors, power distribution, strain relief
+- **Design** — Parametric CAD (OpenSCAD), DFM, mechanical layout, enclosures
+- **Desktop Publishing** — Labels, front-panel graphics, assembly manuals, print layouts
+
+---
+
+## Third-Party Services
+
+External fabrication and finishing services available to complement in-house machines:
+
+| Service | Category | Envelope / Limits | Primary Processes & Formats | Spec File |
+| :--- | :--- | :--- | :--- | :--- |
+| **Action Laser Cutting** | CNC Laser Cutting | `3000 × 1500 mm` | Flat sheet/plate steel (up to `20–25 mm`), stainless (`16 mm`), aluminium (`6 mm`), timber/MDF, plastics (`.dxf`, `.dwg`) | [services/action-laser-cutting.md](./services/action-laser-cutting.md) |
+
+- [services/_template.md](./services/_template.md) — Template for adding new third-party services.
+
+---
+
+## Suppliers
+
+Preferred local and online suppliers for materials, fasteners, compute, and build components:
+
+| Supplier | Category | Typical Items | Reference File |
+| :--- | :--- | :--- | :--- |
+| **Bunnings Warehouse** | Hardware & Timber | Plywood/MDF sheets, timber, aluminium/steel profiles, fasteners, adhesives, finishes | [suppliers/bunnings.md](./suppliers/bunnings.md) |
+| **PLE Computers** | PC & Compute | Compute hardware, storage/microSD, cooling fans, power supplies, cables, peripherals | [suppliers/ple.md](./suppliers/ple.md) |
+| **MSY Technology** | PC & Compute | PC components, storage, cooling fans, power supplies, cables, peripherals | [suppliers/msy.md](./suppliers/msy.md) |
+
+- [suppliers/_template.md](./suppliers/_template.md) — Template for adding new suppliers.
+
+---
+
+## Workshop Wiki (Cross-Project Knowledge Base)
+
+Living knowledge base updated from design and build conversations across all downstream projects that mount `workshop` as a git submodule:
+
+- [wiki/README.md](./wiki/README.md) — Wiki index and dynamic maintenance rules for agents.
+- [wiki/log.md](./wiki/log.md) — Chronological log of cross-project learnings and catalog updates.
+- [wiki/topics/](./wiki/topics/) — Reusable cross-project guides (joinery, tolerances, sourcing, electronics, finishing).
+- [wiki/projects/](./wiki/projects/) — Per-project design decisions, measured values, and lessons learned.
+
+When `workshop` is attached to a project, agents automatically consult the wiki before designing and propagate new learnings, tools, skills, third-party services, and suppliers back into `workshop/`.
+
+---
+
 ## Repository Layout
 
 ```text
@@ -31,6 +85,21 @@ workshop/
 │   └── _template.md                    # Blank template for adding future machines
 ├── materials/
 │   └── reference-tolerances.md         # Fit clearances, heat-set inserts, nominal vs actual stock
+├── workshop-skills/
+│   └── README.md                       # In-house workshop skills & capabilities catalog
+├── services/
+│   ├── action-laser-cutting.md         # Action Laser Cutting (3000×1500 mm) specs & DXF rules
+│   └── _template.md                    # Blank template for adding future third-party services
+├── suppliers/
+│   ├── bunnings.md                     # Bunnings Warehouse (sheet goods, timber, hardware)
+│   ├── ple.md                          # PLE Computers (PC parts, fans, PSUs, storage, cables)
+│   ├── msy.md                          # MSY Technology (PC parts, fans, PSUs, storage, cables)
+│   └── _template.md                    # Blank template for adding future suppliers
+├── wiki/
+│   ├── README.md                       # Cross-project wiki index & dynamic maintenance rules
+│   ├── log.md                          # Chronological log of cross-project learnings & updates
+│   ├── projects/_template.md           # Template for per-project design & build lessons
+│   └── topics/_template.md             # Template for reusable cross-project topic guides
 ├── scad-libs/
 │   ├── workshop.scad                   # Machine envelope constants & fit assertions
 │   ├── fasteners.scad                  # Metric bolts, counterbores, hex traps, heat-set bosses, 2020
@@ -84,10 +153,18 @@ Because Antigravity validates workspace sessions against the primary folder root
      ```
    - Outputs land in `exports/stl/*.stl` (Bambu Lab A1) and `exports/dxf/*.dxf` (LowRider v4 CNC with `-D export_2d=true`).
 
-4. **Pull latest `workshop` tool/spec updates** into a build project anytime:
+4. **Pull latest `workshop` tool/spec/wiki updates** into a build project anytime:
    ```bash
    git submodule update --remote --merge workshop
-   git add workshop && git commit -m "Update workshop specs submodule"
+   git add workshop && git commit -m "Update workshop submodule"
+   ```
+
+5. **Commit & push wiki/catalog updates made during a build** back to `workshop`:
+   ```bash
+   git -C workshop checkout main
+   git -C workshop add -A && git -C workshop commit -m "Update workshop wiki and catalogs"
+   git -C workshop push
+   git add workshop && git commit -m "Update workshop submodule pointer"
    ```
 
 ### Approach 2: Parent Workspace Folder *(No Submodules)*
@@ -96,8 +173,8 @@ Because Antigravity validates workspace sessions against the primary folder root
    ```text
    ~/Projects/active-build/          # Open THIS folder via File -> Open Folder
    ├── AGENTS.md                     # Copy from workshop/templates/workshop-constraints.md (adjust paths)
-   ├── workshop/                     # Read-only hardware reference repo
+   ├── workshop/                     # Living hardware reference & cross-project wiki repo
    └── my-project/                   # Active design repo (.scad, exports/, BOM.md)
    ```
 2. Open the parent directory via **File → Open Folder** (do not use *Add Folder to Workspace*).
-3. Keep `workshop/` read-only during project builds; place all generated `.scad`, `.stl`, `.dxf`, and `BOM.md` files inside `my-project/`.
+3. Place all project-specific `.scad`, `.stl`, `.dxf`, and `BOM.md` files inside `my-project/`; reusable lessons, wiki notes, and updated tool/skill/supplier/service specs go in `workshop/`.
