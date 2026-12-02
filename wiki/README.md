@@ -41,4 +41,4 @@ Whenever a design conversation uncovers reusable knowledge—such as measured ma
 *(Add links here as topic pages are created in `wiki/topics/`.)*
 
 ### Projects
-*(Add links here as project knowledge pages are created in `wiki/projects/`.)*
+- [WorkbenchDrawers](./projects/workbench-drawers.md) — Large `1700 × 900 × 900 mm` standalone 10-drawer CNC plywood workbench with asymmetric flip-symmetric plywood runners and locking caster base.

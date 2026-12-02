@@ -18,3 +18,11 @@ Entry format:
 - **Catalog Updates**: Added `workshop-skills/`, `services/` (Action Laser Cutting), and `suppliers/` (Bunnings, PLE, MSY).
 - **Key Takeaways**:
   - Enabled living cross-project wiki updates and dynamic maintenance of skills, suppliers, services, and tools when `workshop` is used as a git submodule.
+
+## 2026-12-02 — WorkbenchDrawers
+- **Source**: `WorkbenchDrawers`
+- **Wiki Updates**: Added `wiki/projects/workbench-drawers.md` and indexed it in `wiki/README.md`.
+- **Catalog Updates**: None (used existing `lowrider-v4-cnc`, `bambu-lab-a1`, and `bunnings` entries).
+- **Key Takeaways**:
+  - Asymmetric end-to-end flip tabs (`140 mm` / `540 mm` on an `800 mm` runner) allow 20 identical 2D-cut plywood runners to lock into both faces of a shared `18 mm` center divider with zero slot overlap.
+  - Doubling base plywood to `36 mm` with three `140 mm` caster rails under left, center, and right vertical walls supports 6× `100 mm` locking casters cleanly for a `1700 × 900 × 900 mm` rolling drawer bench.
