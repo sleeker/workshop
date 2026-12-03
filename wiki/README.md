@@ -42,3 +42,4 @@ Whenever a design conversation uncovers reusable knowledge—such as measured ma
 
 ### Projects
 - [WorkbenchDrawers](./projects/workbench-drawers.md) — Large `1700 × 900 × 900 mm` standalone 10-drawer CNC plywood workbench with asymmetric flip-symmetric plywood runners and locking caster base.
+- [Hammerv1](./projects/hammer-v1.md) — Laminated `18 mm` marine plywood woodworking mallet (`300 × 135 × 72 mm`, `~700 g`) cut in a single `6.35 mm` (`1/4"`) LowRider v4 CNC job with `8 mm` dowel-pinned glue-up registration.
