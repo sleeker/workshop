@@ -34,3 +34,11 @@ Entry format:
 - **Key Takeaways**:
   - Using `8.0 mm` hardwood alignment dowels (`8.2 mm` bores) in laminated `18 mm` CNC plywood builds allows single-bit (`6.35 mm` / `1/4"`) fabrication with zero bit changes while preventing ply-stack slip during PVA glue-up.
   - A 4-layer `18 mm` marine plywood mallet (`135 × 80 × 72 mm` head, `300 mm` overall) nests cleanly inside a `440 × 330 mm` offcut and weighs `~700 g` solid (or `~1.05 kg` with optional internal steel-shot pockets).
+
+## 2026-12-24 — F18_simrig
+- **Source**: `F18_simrig`
+- **Wiki Updates**: Added `wiki/projects/f18-simrig.md` and indexed it in `wiki/README.md`.
+- **Catalog Updates**: None (used existing `lowrider-v4-cnc`, `bambu-lab-a1`, `bunnings`, `ple`, and `msy` entries).
+- **Key Takeaways**:
+  - A full-scale `1060 × 1450 × 940 mm` F/A-18C cockpit tub in `12 mm` ply/MDF with 8 internal ribs, contoured MIP, and canopy sill framing nests cleanly onto 3 full `1200 × 2400 mm` sheets + 1 half-sheet (`1200 × 1200 mm`) on the LowRider v4.
+  - Pairing a CNC-cut `150 mm` DZUS console bay with modular `150 × 160 mm` 3D-printed switch tiles and internal `M3` heat-set Arduino trays allows rapid DCS-BIOS instrumentation iteration without re-cutting timber.
