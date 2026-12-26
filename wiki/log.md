@@ -42,3 +42,12 @@ Entry format:
 - **Key Takeaways**:
   - A full-scale `1060 × 1450 × 940 mm` F/A-18C cockpit tub in `12 mm` ply/MDF with 8 internal ribs, contoured MIP, and canopy sill framing nests cleanly onto 3 full `1200 × 2400 mm` sheets + 1 half-sheet (`1200 × 1200 mm`) on the LowRider v4.
   - Pairing a CNC-cut `150 mm` DZUS console bay with modular `150 × 160 mm` 3D-printed switch tiles and internal `M3` heat-set Arduino trays allows rapid DCS-BIOS instrumentation iteration without re-cutting timber.
+
+## 2026-12-26 — toolcab
+- **Source**: `toolcab`
+- **Wiki Updates**: Added `wiki/projects/toolcab.md` and indexed it in `wiki/README.md`.
+- **Catalog Updates**: None (used existing `lowrider-v4-cnc` and `bunnings` entries; recorded Bunnings I/N `2580701` Tactix 310mm 22-Compartment box dimensions `310 × 240 × 50 mm`).
+- **Key Takeaways**:
+  - Bunnings Tactix 310mm 22-Compartment Organiser Storage Box (`I/N 2580701`, Model `320018`) measures `310 mm (W) × 240 mm (D) × 50 mm (H)`; a `316 × 242 × 58 mm` slot gives smooth clearance.
+  - Using `6 mm` thin plywood/MDF shelves in `6.0 mm` deep × `6.2 mm` wide dados (cut with a `3.175 mm` / `1/8"` bit) avoids shelf sag across `316 mm` spans and respects LowRider v4 minimum slot-width rules (`>= 1.10 × tool_dia`).
+  - Rotating Top & Bottom panels `90°` nests the entire `16 mm` MDF carcass (`521 × 1167 mm`) onto a single Bunnings `1200 × 600 × 16 mm` MDF project panel.
