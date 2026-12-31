@@ -60,3 +60,4 @@ Entry format:
   - Sizing `18 mm` Marine Plywood wall panels to `565 mm` tall (on `600 mm` frames) provides `20 mm` ground moisture clearance and lets two `1420 × 565 mm` panels nest side-by-side on a `1200 × 2400 mm` LowRider v4 sheet (`1154 mm <= 1170 mm` safe area), reducing stock from 9 sheets to 5 sheets.
   - Sandwiching `90 × 45 mm` timber framing between `18 mm` exterior and `18 mm` interior tunnel marine ply (`81 mm` total) fits cleanly inside `90 × 90 mm` H4 corner posts with `4.5 mm` reveals and zero inside-corner collisions.
   - Single-polygon `wavy_track_2d()` ribbons produce cleaner single-contour V-carve DXFs and `~0.3 s` full-assembly OpenSCAD renders.
+  - Subtracting `offset(r = +5..16 mm)` silhouette masks of foreground motifs (Boab trunks, fallen pods, Rainbow Serpent body) from background dotwork/songlines keeps multi-layer `90°` V-carve murals crisp with zero intersecting toolpaths (`<= 0.1 s` DXF export).
