@@ -51,3 +51,12 @@ Entry format:
   - Bunnings Tactix 310mm 22-Compartment Organiser Storage Box (`I/N 2580701`, Model `320018`) measures `310 mm (W) × 240 mm (D) × 50 mm (H)`; a `316 × 242 × 58 mm` slot gives smooth clearance.
   - Using `6 mm` thin plywood/MDF shelves in `6.0 mm` deep × `6.2 mm` wide dados (cut with a `3.175 mm` / `1/8"` bit) avoids shelf sag across `316 mm` spans and respects LowRider v4 minimum slot-width rules (`>= 1.10 × tool_dia`).
   - Rotating Top & Bottom panels `90°` nests the entire `16 mm` MDF carcass (`521 × 1167 mm`) onto a single Bunnings `1200 × 600 × 16 mm` MDF project panel.
+
+## 2026-12-31 — indiginiousfort
+- **Source**: `indiginiousfort`
+- **Wiki Updates**: Added `wiki/projects/indiginiousfort.md` and indexed it in `wiki/README.md`.
+- **Catalog Updates**: None (used existing `lowrider-v4-cnc` and `bunnings` entries).
+- **Key Takeaways**:
+  - Sizing `18 mm` Marine Plywood wall panels to `565 mm` tall (on `600 mm` frames) provides `20 mm` ground moisture clearance and lets two `1420 × 565 mm` panels nest side-by-side on a `1200 × 2400 mm` LowRider v4 sheet (`1154 mm <= 1170 mm` safe area), reducing stock from 9 sheets to 5 sheets.
+  - Sandwiching `90 × 45 mm` timber framing between `18 mm` exterior and `18 mm` interior tunnel marine ply (`81 mm` total) fits cleanly inside `90 × 90 mm` H4 corner posts with `4.5 mm` reveals and zero inside-corner collisions.
+  - Single-polygon `wavy_track_2d()` ribbons produce cleaner single-contour V-carve DXFs and `~0.3 s` full-assembly OpenSCAD renders.
